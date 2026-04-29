@@ -1,0 +1,24 @@
+services:
+
+  # Banco de dados Postgres
+  postgres:
+    image: postgres:16
+    container_name: petshop_postgres
+    environment:
+      POSTGRES_DB: petshop_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+
+  # Interface visual do banco
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: petshop_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
